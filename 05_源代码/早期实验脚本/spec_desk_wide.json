@@ -1,0 +1,11 @@
+{
+  "part": "desk_wide",
+  "units": "mm",
+  "params": {
+    "length": 1600,
+    "width": 450,
+    "height": 900,
+    "top_thickness": 25,
+    "leg_size": 45
+  }
+}

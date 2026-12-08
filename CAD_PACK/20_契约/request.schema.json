@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intent", "object", "dims", "relations", "questions"],
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": ["build", "modify", "unknown"]
+    },
+    "object": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "dims": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "value_mm", "source_unit"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "value_mm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "source_unit": {
+            "type": "string",
+            "enum": ["mm", "cm", "m", "inch"]
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40
+      }
+    },
+    "questions": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40
+      }
+    }
+  }
+}

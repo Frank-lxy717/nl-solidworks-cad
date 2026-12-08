@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["steps", "result"],
+  "properties": {
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "op", "inputs", "params"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1, "maximum": 16 },
+          "op": {
+            "type": "string",
+            "enum": [
+              "make_box_rsolid",
+              "make_cylinder_rsolid",
+              "make_cone_rsolid",
+              "make_sphere_rsolid",
+              "make_cut_rsolid",
+              "make_union_rsolid",
+              "make_intersect_rsolid",
+              "make_translate_rshape",
+              "make_rotate_rshape",
+              "make_line_redge",
+              "make_circle_redge",
+              "make_angle_arc_redge",
+              "make_three_point_arc_redge",
+              "make_wire_from_edges_rwire",
+              "make_face_from_wire_rface",
+              "make_face_from_wires_rface",
+              "make_extrude_rsolid",
+              "make_revolve_rsolid"
+            ]
+          },
+          "inputs": {
+            "type": "array",
+            "maxItems": 12,
+            "items": { "type": "integer", "minimum": 1, "maximum": 16 }
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "radius":      { "type": "number", "minimum": 0 },
+              "height":      { "type": "number", "minimum": 0 },
+              "depth":       { "type": "number", "minimum": 0 },
+              "width":       { "type": "number", "minimum": 0 },
+              "top_radius":  { "type": "number", "minimum": 0 },
+              "distance":    { "type": "number", "minimum": 0 },
+              "angle":       { "type": "number" },
+              "start_angle": { "type": "number" },
+              "end_angle":   { "type": "number" },
+              "center": {
+                "type": "array", "minItems": 3, "maxItems": 3,
+                "items": { "type": "number" }
+              },
+              "axis": {
+                "type": "array", "minItems": 3, "maxItems": 3,
+                "items": { "type": "number" }
+              },
+              "vector": {
+                "type": "array", "minItems": 3, "maxItems": 3,
+                "items": { "type": "number" }
+              },
+              "start": {
+                "type": "array", "minItems": 3, "maxItems": 3,
+                "items": { "type": "number" }
+              },
+              "middle": {
+                "type": "array", "minItems": 3, "maxItems": 3,
+                "items": { "type": "number" }
+              },
+              "end": {
+                "type": "array", "minItems": 3, "maxItems": 3,
+                "items": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "result": { "type": "integer", "minimum": 1, "maximum": 16 }
+  }
+}
